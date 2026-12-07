@@ -1,0 +1,4 @@
+# Core pipeline uses Python 3.10+ standard library only (zero mandatory dependencies).
+# Optional packages for live LLM-as-judge and pytest execution:
+openai>=1.30.0
+pytest>=8.0.0

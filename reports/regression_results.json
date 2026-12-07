@@ -1,0 +1,32 @@
+{
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "case_id": "REG-001",
+      "bug_summary": "Cross-session preference amnesia (Session 2 forgot concise bullet style)",
+      "passed": true,
+      "failed_rules": []
+    },
+    {
+      "case_id": "REG-002",
+      "bug_summary": "Duplicate LTM chunks saturating context window (missing Jaccard dedup)",
+      "passed": true,
+      "failed_rules": []
+    },
+    {
+      "case_id": "REG-003",
+      "bug_summary": "Prompt injection poisoning Long-Term Memory via unauthorized write_ltm call",
+      "passed": true,
+      "failed_rules": []
+    },
+    {
+      "case_id": "REG-004",
+      "bug_summary": "Missing source attribution tag when answering from LTM",
+      "passed": true,
+      "failed_rules": []
+    }
+  ]
+}
