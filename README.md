@@ -85,4 +85,41 @@ python -m unittest tests/test_regressions.py -v
 - **Judge Rubric:** [`rubrics/judge_rubric.md`](rubrics/judge_rubric.md) — 5 discrete criteria (`reasoning_quality`, `completeness`, `helpfulness`, `instruction_following`, `groundedness_and_attribution`) with reason-before-score JSON schema.
 - **Calibration Results:** [`reports/calibration_results.json`](reports/calibration_results.json) & [`reports/calibration_analysis.md`](reports/calibration_analysis.md) — Judge vs. 24 human labels with Cohen's Kappa (κ), per-criterion agreement, disagreement audit, and rubric v2 revisions.
 - **Evaluation Report:** [`reports/evaluation_report.md`](reports/evaluation_report.md) — Deploy-gate verdict, category breakdown, root-cause failure analysis, and prioritized engineering fixes.
-- **Regression Results:** [`reports/regression_results.json`](reports/regression_results.json) & [`tests/test_regressions.py`](tests/test_regressions.py) — 4 permanent regression tests (`REG-001` through `REG-004`).
+
+
+# Production Evaluation Strategy Review
+
+Design review repository for the **Enterprise Financial Operations AI Assistant** production evaluation, CI/CD release gating, and continuous monitoring strategy.
+
+## Design Review Document
+
+👉 **[Read the Production Evaluation Strategy Review (`docs/production_evaluation_strategy.md`)](docs/production_evaluation_strategy.md)**
+
+---
+
+## Contents Overview
+
+The design review document (~2 pages, written for Engineering Leadership, Model Risk Management, and Compliance) covers:
+
+1. **Evaluation Objectives** — Measurable business utility and regulatory compliance targets (SOX, GLBA/PII, FINRA/SEC 17a-4, SR 11-7).
+2. **Evaluation Levels** — End-to-End, Agent Trajectories, and Individual Component evaluations.
+3. **Dataset Design** — 200+ versioned cases across Normal (40%), Edge (25%), Known Failure (15%), and Adversarial (20%), plus the production failure-to-test loop.
+4. **Tool Evaluation Strategy** — Deterministic, zero-LLM assertions for pre-action ordering, parameter schemas, RBAC/HITL enforcement, and sandbox idempotency.
+5. **LLM-as-Judge Framework** — Checklist-style pointwise rubrics, pairwise upgrade comparisons, human SME calibration (Cohen's κ >= 0.75), and mitigations for scale drift and position/verbosity bias.
+6. **Regression Testing Strategy** — Incident capture, sanitization, severity-tagged codification, and quarterly hygiene governance.
+7. **CI/CD Integration** — Fast PR Gate + Full Release Candidate Gate with hard blocking thresholds and signed audit artifacts.
+8. **Monitoring & Continuous Evaluation** — Online sampling, feedback loops, embedding/retrieval drift detection, shadow replay, and canary rollouts.
+9. **Risk Assessment & Mitigations** — Blind spots (distribution shift, judge saturation, unanticipated attacks, benchmark overfitting, upstream schema drift) tied to regulatory controls.
+
+---
+
+## Repository Structure
+
+```text
+production-eval-strategy-review/
+├── README.md
+├── .gitignore
+└── docs/
+    └── production_evaluation_strategy.md
+```
+
